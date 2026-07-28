@@ -1,0 +1,17 @@
+{
+  "type": "record",
+  "name": "PaymentAuthorized",
+  "namespace": "com.carrental.payment",
+  "doc": "Published by the payment service after successfully placing an authorization hold via the payment gateway (Stripe).",
+  "fields": [
+    { "name": "event_id", "type": "string" },
+    { "name": "event_version", "type": "int", "default": 1 },
+    { "name": "occurred_at", "type": { "type": "long", "logicalType": "timestamp-millis" } },
+    { "name": "correlation_id", "type": "string" },
+
+    { "name": "booking_id", "type": "string" },
+    { "name": "payment_intent_id", "type": "string", "doc": "Stripe PaymentIntent id — never store card data itself." },
+    { "name": "amount_cents", "type": "long" },
+    { "name": "currency", "type": "string", "default": "USD" }
+  ]
+}

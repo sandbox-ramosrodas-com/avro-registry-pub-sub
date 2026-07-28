@@ -1,0 +1,20 @@
+{
+  "type": "record",
+  "name": "CheckInCompleted",
+  "namespace": "com.carrental.inspection",
+  "doc": "Published by the inspection service once a renter finishes the digital check-in flow. Consumed by booking to move status to ACTIVE.",
+  "fields": [
+    { "name": "event_id", "type": "string" },
+    { "name": "event_version", "type": "int", "default": 1 },
+    { "name": "occurred_at", "type": { "type": "long", "logicalType": "timestamp-millis" } },
+    { "name": "correlation_id", "type": "string" },
+
+    { "name": "inspection_id", "type": "string" },
+    { "name": "booking_id", "type": "string" },
+    { "name": "vehicle_id", "type": "string" },
+    { "name": "odometer_reading", "type": "int" },
+    { "name": "fuel_level", "type": "string", "doc": "Plain string, e.g. FULL, THREE_QUARTER, HALF, QUARTER, EMPTY." },
+    { "name": "report_url", "type": "string", "doc": "Cloud Storage URL of the generated condition report." },
+    { "name": "signature_url", "type": "string" }
+  ]
+}

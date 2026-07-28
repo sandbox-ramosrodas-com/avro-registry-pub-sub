@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "ReleaseVehicleHold",
+  "namespace": "com.carrental.booking",
+  "doc": "Published by the booking service when a hold needs to be released without the booking completing (payment failure, cancellation). Consumed by fleet.",
+  "fields": [
+    { "name": "event_id", "type": "string" },
+    { "name": "event_version", "type": "int", "default": 1 },
+    { "name": "occurred_at", "type": { "type": "long", "logicalType": "timestamp-millis" } },
+    { "name": "correlation_id", "type": "string" },
+
+    { "name": "booking_id", "type": "string" },
+    { "name": "vehicle_id", "type": "string" },
+    { "name": "reason", "type": "string", "doc": "Free-form but conventionally one of: PAYMENT_AUTHORIZATION_FAILED, BOOKING_CANCELLED, HOLD_EXPIRED. Plain string (not an Avro enum) so new reasons can be added without a schema version bump." }
+  ]
+}

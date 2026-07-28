@@ -1,0 +1,21 @@
+{
+  "type": "record",
+  "name": "CheckOutCompleted",
+  "namespace": "com.carrental.inspection",
+  "doc": "Published by the inspection service once a renter finishes the digital check-out flow. Consumed by booking to move status to COMPLETED, and by the dispute workflow for before/after comparison.",
+  "fields": [
+    { "name": "event_id", "type": "string" },
+    { "name": "event_version", "type": "int", "default": 1 },
+    { "name": "occurred_at", "type": { "type": "long", "logicalType": "timestamp-millis" } },
+    { "name": "correlation_id", "type": "string" },
+
+    { "name": "inspection_id", "type": "string" },
+    { "name": "booking_id", "type": "string" },
+    { "name": "vehicle_id", "type": "string" },
+    { "name": "odometer_reading", "type": "int" },
+    { "name": "fuel_level", "type": "string" },
+    { "name": "report_url", "type": "string" },
+    { "name": "signature_url", "type": "string" },
+    { "name": "damage_reported", "type": "boolean", "default": false }
+  ]
+}

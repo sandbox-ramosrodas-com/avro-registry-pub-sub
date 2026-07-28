@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "VehicleHeld",
+  "namespace": "com.carrental.fleet",
+  "doc": "Published by the fleet service when it successfully reserves a vehicle for a pending booking.",
+  "fields": [
+    { "name": "event_id", "type": "string" },
+    { "name": "event_version", "type": "int", "default": 1 },
+    { "name": "occurred_at", "type": { "type": "long", "logicalType": "timestamp-millis" } },
+    { "name": "correlation_id", "type": "string" },
+
+    { "name": "booking_id", "type": "string" },
+    { "name": "vehicle_id", "type": "string" },
+    { "name": "held_until", "type": { "type": "long", "logicalType": "timestamp-millis" }, "doc": "Hold expiry — if PaymentRequired/BookingConfirmed hasn't resolved by this time, fleet releases the hold on its own." }
+  ]
+}

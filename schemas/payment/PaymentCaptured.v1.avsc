@@ -1,0 +1,18 @@
+{
+  "type": "record",
+  "name": "PaymentCaptured",
+  "namespace": "com.carrental.payment",
+  "doc": "Published by the payment service after capturing previously authorized funds, triggered by BookingConfirmed. Consumed by notification to send the receipt.",
+  "fields": [
+    { "name": "event_id", "type": "string" },
+    { "name": "event_version", "type": "int", "default": 1 },
+    { "name": "occurred_at", "type": { "type": "long", "logicalType": "timestamp-millis" } },
+    { "name": "correlation_id", "type": "string" },
+
+    { "name": "booking_id", "type": "string" },
+    { "name": "payment_intent_id", "type": "string" },
+    { "name": "amount_cents", "type": "long" },
+    { "name": "currency", "type": "string", "default": "USD" },
+    { "name": "captured_at", "type": { "type": "long", "logicalType": "timestamp-millis" } }
+  ]
+}

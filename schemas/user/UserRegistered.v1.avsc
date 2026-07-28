@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "UserRegistered",
+  "namespace": "com.carrental.user",
+  "doc": "Published by the user service when a new account is created.",
+  "fields": [
+    { "name": "event_id", "type": "string", "doc": "Unique id of this event instance (uuid)." },
+    { "name": "event_version", "type": "int", "default": 1, "doc": "Matches the .v<N> suffix of this schema file." },
+    { "name": "occurred_at", "type": { "type": "long", "logicalType": "timestamp-millis" }, "doc": "When the account was created." },
+    { "name": "correlation_id", "type": "string", "doc": "Ties this event to the originating request/saga." },
+
+    { "name": "user_id", "type": "string", "doc": "uuid, primary key in the user service's users table." },
+    { "name": "email", "type": "string" },
+    { "name": "roles", "type": { "type": "array", "items": "string" }, "default": ["customer"] }
+  ]
+}

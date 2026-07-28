@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "PaymentAuthorizationFailed",
+  "namespace": "com.carrental.payment",
+  "doc": "Published by the payment service when the gateway declines the authorization.",
+  "fields": [
+    { "name": "event_id", "type": "string" },
+    { "name": "event_version", "type": "int", "default": 1 },
+    { "name": "occurred_at", "type": { "type": "long", "logicalType": "timestamp-millis" } },
+    { "name": "correlation_id", "type": "string" },
+
+    { "name": "booking_id", "type": "string" },
+    { "name": "reason", "type": "string", "doc": "Plain string, e.g. CARD_DECLINED, INSUFFICIENT_FUNDS, GATEWAY_ERROR." }
+  ]
+}

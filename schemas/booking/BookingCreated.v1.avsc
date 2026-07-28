@@ -1,0 +1,19 @@
+{
+  "type": "record",
+  "name": "BookingCreated",
+  "namespace": "com.carrental.booking",
+  "doc": "Published by the booking service when a renter submits a booking request. Booking is in PENDING status until the fleet/payment saga resolves it.",
+  "fields": [
+    { "name": "event_id", "type": "string" },
+    { "name": "event_version", "type": "int", "default": 1 },
+    { "name": "occurred_at", "type": { "type": "long", "logicalType": "timestamp-millis" } },
+    { "name": "correlation_id", "type": "string", "doc": "Shared across every event in this booking's saga." },
+
+    { "name": "booking_id", "type": "string" },
+    { "name": "user_id", "type": "string" },
+    { "name": "vehicle_id", "type": "string" },
+    { "name": "branch_id", "type": "string" },
+    { "name": "start_date", "type": { "type": "long", "logicalType": "timestamp-millis" } },
+    { "name": "end_date", "type": { "type": "long", "logicalType": "timestamp-millis" } }
+  ]
+}

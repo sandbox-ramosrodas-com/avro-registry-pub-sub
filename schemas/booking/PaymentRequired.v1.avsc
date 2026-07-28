@@ -1,0 +1,17 @@
+{
+  "type": "record",
+  "name": "PaymentRequired",
+  "namespace": "com.carrental.booking",
+  "doc": "Published by the booking service after the fleet service confirms a VehicleHeld for this booking.",
+  "fields": [
+    { "name": "event_id", "type": "string" },
+    { "name": "event_version", "type": "int", "default": 1 },
+    { "name": "occurred_at", "type": { "type": "long", "logicalType": "timestamp-millis" } },
+    { "name": "correlation_id", "type": "string" },
+
+    { "name": "booking_id", "type": "string" },
+    { "name": "user_id", "type": "string" },
+    { "name": "amount_cents", "type": "long", "doc": "Total charge amount in minor units (cents)." },
+    { "name": "currency", "type": "string", "default": "USD" }
+  ]
+}
