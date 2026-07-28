@@ -6,7 +6,7 @@ variable "project_id" {
 variable "github_repository" {
   description = "GitHub repo allowed to assume the deploy service account, as \"org/repo\". Only OIDC tokens minted for workflow runs in this exact repo can authenticate."
   type        = string
-  default     = "eliasramos610/avro-registy-pub-sub"
+  default     = "sandbox-ramosrodas-com/avro-registry-pub-sub"
 }
 
 variable "state_bucket_location" {
