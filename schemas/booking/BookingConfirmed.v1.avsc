@@ -16,6 +16,6 @@
     { "name": "start_date", "type": { "type": "long", "logicalType": "timestamp-millis" } },
     { "name": "end_date", "type": { "type": "long", "logicalType": "timestamp-millis" } },
     { "name": "total_price_cents", "type": "long" },
-    { "name": "currency", "type": "string", "default": "USD" }
+    { "name": "currency", "type": "string", "default": "EUR" }
   ]
 }
