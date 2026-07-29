@@ -8,7 +8,7 @@ on:
       - "terraform/*.tf"
       - ".github/workflows/terraform-pubsub-schemas.yml"
   push:
-    branches: [main,pull_request_test]
+    branches: [main, pull-request-test, "development-*"]
     paths:
       - "schemas/**"
       - "terraform/*.tf"
@@ -29,11 +29,11 @@ env:
 
 jobs:
   schema-check:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || startsWith(github.ref, 'refs/heads/development-') || github.ref == 'refs/heads/pull-request-test'
     runs-on: ubuntu-latest
     env:
       AVRO_VERSION: "1.11.3"
-      BASE_REF: ${{ github.base_ref }}
+      BASE_REF: ${{ github.event_name == 'pull_request' && github.base_ref || 'main' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -97,7 +97,7 @@ jobs:
           java -cp avro-tools.jar:. CheckAvroCompatibility "${args[@]}"
 
   plan:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/pull-request-test'
     needs: schema-check
     runs-on: ubuntu-latest
     defaults:
@@ -126,7 +126,18 @@ jobs:
           terraform plan -input=false -no-color -out=tfplan
           terraform show -no-color tfplan > plan.txt
 
+      - name: Write plan to job summary
+        if: github.event_name != 'pull_request'
+        run: |
+          {
+            echo "### Terraform plan: Pub/Sub schemas"
+            echo '```'
+            cat plan.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - uses: actions/github-script@v7
+        if: github.event_name == 'pull_request'
         with:
           script: |
             const fs = require('fs');
