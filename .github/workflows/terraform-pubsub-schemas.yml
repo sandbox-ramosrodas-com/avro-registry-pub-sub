@@ -8,7 +8,7 @@ on:
       - "terraform/*.tf"
       - ".github/workflows/terraform-pubsub-schemas.yml"
   push:
-    branches: [main]
+    branches: [main,pull_request_test]
     paths:
       - "schemas/**"
       - "terraform/*.tf"
