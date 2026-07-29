@@ -8,7 +8,7 @@ on:
       - "terraform/*.tf"
       - ".github/workflows/terraform-pubsub-schemas.yml"
   push:
-    branches: [main,pull_request_test]
+    branches: [main, pull_request_test, "development-*"]
     paths:
       - "schemas/**"
       - "terraform/*.tf"
@@ -29,11 +29,11 @@ env:
 
 jobs:
   schema-check:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || startsWith(github.ref, 'refs/heads/development-')
     runs-on: ubuntu-latest
     env:
       AVRO_VERSION: "1.11.3"
-      BASE_REF: ${{ github.base_ref }}
+      BASE_REF: ${{ github.event_name == 'pull_request' && github.base_ref || 'main' }}
     steps:
       - uses: actions/checkout@v4
         with:
