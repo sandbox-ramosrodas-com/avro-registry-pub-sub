@@ -11,6 +11,7 @@
 
     { "name": "booking_id", "type": "string" },
     { "name": "vehicle_id", "type": "string" },
-    { "name": "held_until", "type": { "type": "long", "logicalType": "timestamp-millis" }, "doc": "Hold expiry — if PaymentRequired/BookingConfirmed hasn't resolved by this time, fleet releases the hold on its own." }
+    { "name": "held_until", "type": { "type": "long", "logicalType": "timestamp-millis" }, "doc": "Hold expiry — if PaymentRequired/BookingConfirmed hasn't resolved by this time, fleet releases the hold on its own." },
+    { "name": "vehicle_year", "type": "string", default: "2024" },
   ]
 }
